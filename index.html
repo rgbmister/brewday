@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        var appearance = null
+        try {
+          appearance = localStorage.getItem('gf-brewcontroller.appearance')
+          if (appearance !== 'light' && appearance !== 'night') {
+            // Migration: the old theme picker (night kept, the rest → light)
+            var legacy = localStorage.getItem('gf-brewcontroller.theme')
+            appearance = legacy === 'night' ? 'night' : null
+          }
+        } catch (error) {
+          appearance = null
+        }
+        if (appearance !== 'light' && appearance !== 'night') {
+          appearance =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'night'
+              : 'light'
+        }
+        root.dataset.appearance = appearance
+        var accent = 'gold'
+        try {
+          var stored = localStorage.getItem('gf-brewcontroller.accent')
+          if (stored && stored !== 'auto') accent = stored
+        } catch (error) {
+          // keep default
+        }
+        root.dataset.accent = accent
+        if (appearance === 'night') {
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', '#171310')
+        }
+      })()
+    </script>
+    <meta
+      name="description"
+      content="BrewDay — offline-first Grainfather controller with BeerXML import, app-guided brew days, live telemetry, and a hardware simulator."
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="BrewDay" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>BrewDay - Grainfather Controller</title>
+    <script type="module" crossorigin src="./assets/index-CQmqsh83.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DlJwU2Q_.css">
+  <link rel="manifest" href="./manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+    <noscript>BrewDay requires JavaScript and Web Bluetooth.</noscript>
+  </body>
+</html>
